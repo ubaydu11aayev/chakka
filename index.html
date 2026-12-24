@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chakka — jo‘mrakdan tomgan suv hisobi</title>
+<meta name="description" content="Jo‘mragingiz tomchilayaptimi? Tomchi maromini o‘lchang va bir yilda qancha suv ketishini ko‘ring.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C12 11 6 15 6 21a10 9 0 0 0 20 0C26 15 20 11 16 2z' fill='%23087f8c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<section class="top">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 400 640" preserveAspectRatio="xMidYMin meet">
+      <defs><pattern id="tiles" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#f7fbf9"/><rect x="2" y="2" width="76" height="76" rx="3" fill="#c5e5d8"/></pattern></defs>
+      <rect x="-600" width="1600" height="2000" fill="url(#tiles)"/>
+      <g fill="#d43d2a"><rect x="-600" y="128" width="722" height="44"/><rect x="106" y="112" width="26" height="76" rx="5"/>
+      <path d="M130 126h84c50 0 76 28 76 74v22h-48v-16c0-22-10-32-32-32h-80z"/><rect x="234" y="216" width="64" height="20" rx="5"/>
+      <rect x="172" y="84" width="20" height="46"/><rect x="128" y="62" width="108" height="26" rx="13"/></g>
+      <g id="drops" fill="#087f8c"></g>
+    </svg>
+  </div>
+  <div class="panel">
+    <p class="mark">Chakka</p>
+    <h1>Jo‘mrak tomayaptimi?</h1>
+    <p>Har tomchi tushganda tugmani bosing. To‘rtinchi bosishdan keyin maromi aniqlanadi.</p>
+    <button id="tap" type="button">Tomdi</button>
+    <p id="taps" role="status">Hali o‘lchanmadi. Pastdagi sonni qo‘lda ham o‘zgartirsa bo‘ladi.</p>
+    <label for="rate">Bir daqiqada <output id="rateOut" for="rate"></output> tomchi</label>
+    <input id="rate" type="range" min="1" max="200" value="60">
+    <label for="drop">Tomchi hajmi</label>
+    <select id="drop"><option value="0.05">Mayda, 0,05 ml</option><option value="0.15">O‘rtacha, 0,15 ml</option><option value="0.25" selected>Yirik, 0,25 ml</option></select>
+  </div>
+</section>
+<section class="result" aria-labelledby="rh">
+  <h2 id="rh">Bir yilda <span id="year"></span> litr</h2>
+  <p>Bu <b id="buckets"></b> chelak suv. Quyidagi har bir belgi — 10 litrli bitta chelak.</p>
+  <canvas id="grid" role="img"></canvas>
+  <dl><div><dt>Bir kunda</dt><dd><span id="day"></span> litr</dd></div><div><dt>30 kunda</dt><dd><span id="month"></span> litr</dd></div>
+  <div><dt><label for="price">1 m³ suv narxi, so‘m</label></dt><dd><input id="price" type="number" min="0" inputmode="decimal" placeholder="Hisobingizdan"><span id="cost"></span></dd></div></dl>
+</section>
+<section class="more">
+  <div><h2>Aniqroq o‘lchash</h2><p>Tomchining hajmi har jo‘mrakda har xil. Tagiga idish qo‘ying, 10 daqiqa kuting va yig‘ilgan suvni o‘lchang.</p>
+  <label for="ml">10 daqiqada yig‘ilgan suv, ml</label><input id="ml" type="number" min="0" inputmode="decimal" value="100"><p class="answer"><output id="mlOut" for="ml"></output></p></div>
+  <div><h2>Tuzatishdan oldin</h2><ol><li>Jo‘mrakka boradigan suvni yoping va qolgan suvni oqizib yuboring.</li><li>Rakovina teshigini latta bilan berkiting, mayda qismlar tushib ketmasin.</li><li>Eski turdagi jo‘mrakda rezina qistirmani, bir dastakligida kartrijni tekshiring.</li><li>Yangisini olishda eskisini do‘konga olib boring, o‘lchami mos kelsin.</li></ol></div>
+</section>
+</main>
+<footer>Natija taxminiy: marom kun bo‘yi bir xil deb olinadi. Bir yil — 365 kun.</footer>
+<script src="calc.js"></script><script src="app.js"></script>
+</body></html>
